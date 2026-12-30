@@ -1,30 +1,33 @@
 # ROOTED
 
-**Grow deeper in faith. Walk closer with God.**
+**Grow deeper in faith. Stay rooted in every season.**
 
-ROOTED is a beginner-friendly, open-source Christian spiritual growth planner for people across Christian traditions.
+ROOTED is a beginner-friendly Christian spiritual-growth companion, welcoming people across Christian traditions.
 
-## First version
-- Daily Scripture verse (King James Version quotations)
-- Prayer journal
-- Bible reading log
-- Personal reflections
-- Faith goals and a gentle daily practice check-in
+## Version 1.0 features
+
+- A daily Scripture verse and short reflection (King James Version quotations)
+- A personal prayer journal
+- A Bible reading log
+- A space for personal reflections
+- Faith goals and simple daily check-ins
+- JSON export for a personal backup
 
 ## Run locally
-Open `index.html` in a modern web browser. No build tools or dependencies are required.
+
+Open `index.html` in a modern web browser. No build tools, dependencies or server are required.
+
+## Publish with GitHub Pages
+
+1. Upload `index.html` and `README.md` to the root of your GitHub repository.
+2. In **Settings → Pages**, choose **Deploy from a branch**.
+3. Select branch `main` and folder `/(root)`, then save.
+4. Wait for GitHub Pages to finish publishing.
 
 ## Privacy note
-This starter version stores entries in the browser's local storage on the device being used. Entries are not synced, backed up, or encrypted, and may be lost if browser data is cleared. Do not enter information you need to keep confidential. A future version can add secure accounts and sync.
 
-## Contributing
-Ideas, bug reports, accessibility improvements, translations, and code contributions are welcome. Please open an issue before making a large change.
+This first version stores journal entries and progress in browser local storage on the device and browser profile being used. It does not create user accounts, sync across devices, or send journal content to a ROOTED server. People using a shared device or browser profile should be aware that others with access to that profile may be able to view the entries. Use the export option to create a backup. Clearing browser data may remove saved entries.
 
-## Project values
-- Welcoming across Christian denominations
-- Scripture-centred and respectful of different traditions
-- Encouraging rather than guilt-driven
-- Accessible, private-by-design, and transparent about limitations
+## Important
 
-## License
-No license has been selected yet. Add a license before inviting reuse or redistribution.
+ROOTED is a personal reflection companion, not a substitute for Scripture, Christian community, pastoral care or professional support. Bible quotations included in this version are from the public-domain King James Version (KJV).
