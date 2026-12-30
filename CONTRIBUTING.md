@@ -24,8 +24,8 @@ ROOTED is intended to support Christian spiritual growth across denominations. P
 ROOTED is a static HTML, CSS, and JavaScript app. No package manager or build process is required.
 
 1. Clone or download the repository.
-2. Open `index.html` in a modern browser, or run `python -m http.server 8000` from the project folder.
-3. Visit `http://localhost:8000` when using the local server.
+2. On Windows, double-click `start-local.bat`; on macOS/Linux, run `./start-local.sh`.
+3. Visit `http://localhost:8000` when using the local server. Alternatively, open `index.html` directly in a modern browser.
 
 ## Development guidelines
 
