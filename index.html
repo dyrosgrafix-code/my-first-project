@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b32">
+<title>ROOTED — Grow deeper in faith</title>
+<style>
+:root{--forest:#173b32;--leaf:#557b58;--cream:#f7f5ef;--paper:#fffefa;--ink:#24332d;--muted:#68766e;--line:#e4e8df;--gold:#d8b66b;--shadow:0 12px 34px #173b3210}
+*{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--forest);color:white;padding:28px max(22px,calc((100% - 980px)/2)) 26px}
+.brand{font-size:13px;letter-spacing:.22em;font-weight:800;color:#d8e5d7}.hero{max-width:980px;margin:auto}.hero h1{font:600 clamp(32px,6vw,48px)/1.1 Georgia,serif;margin:16px 0 8px}.hero p{margin:0;color:#d4e0d6}.wrap{max-width:980px;margin:24px auto;padding:0 18px 48px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}.tabs button{white-space:nowrap;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 15px;border-radius:999px;font-weight:650}.tabs button.active{background:var(--forest);color:white;border-color:var(--forest)}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf);font-weight:800}.card h2{font:600 25px/1.2 Georgia,serif;margin:8px 0 12px}.verse{font:22px/1.45 Georgia,serif;color:var(--forest)}.ref{color:var(--muted);font-size:13px;margin-top:10px}.muted{color:var(--muted);font-size:14px}label{display:block;font-weight:650;font-size:14px;margin:12px 0 6px}input,textarea,select{width:100%;border:1px solid #d8dfd5;border-radius:11px;background:white;color:var(--ink);font:inherit;padding:11px 12px}textarea{min-height:94px;resize:vertical}button.primary{background:var(--forest);color:white;border:0;border-radius:11px;padding:11px 16px;font:650 14px system-ui;cursor:pointer;margin-top:12px}button.secondary{background:#edf2eb;color:var(--forest);border:1px solid #dce6da;border-radius:10px;padding:8px 11px;font-weight:650;cursor:pointer}.item{border-top:1px solid var(--line);padding:12px 0}.item:first-child{border-top:0}.item strong{display:block}.item small{color:var(--muted)}.item p{margin:6px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.check{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}.check input{width:auto;margin-top:5px;accent-color:var(--leaf)}.progress{height:8px;background:#e9eee7;border-radius:99px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--leaf);width:0}.empty{color:var(--muted);font-size:14px;padding:10px 0}.notice{background:#eef3ec;border-left:3px solid var(--leaf);padding:11px 13px;border-radius:8px;color:#43564a;font-size:13px;margin-top:14px}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:20px}.hidden{display:none!important}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.card{padding:17px}.wrap{margin-top:16px}.hero p{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="hero"><div class="brand">ROOTED</div><h1>Grow deeper in faith.</h1><p>A gentle space for Scripture, prayer and reflection — open to Christians across traditions.</p></div></header>
+<main class="wrap">
+<nav class="tabs" aria-label="Sections">
+<button class="active" data-tab="home">Today</button><button data-tab="prayer">Prayer journal</button><button data-tab="reading">Bible reading</button><button data-tab="reflection">Reflections</button><button data-tab="goals">Faith goals</button>
+</nav>
+<section id="home" class="panel">
+<div class="grid">
+<div class="card"><div class="eyebrow">A moment in Scripture</div><h2>Today's verse</h2><div class="verse" id="verseText"></div><div class="ref" id="verseRef"></div><p class="muted">Take a quiet moment. Read slowly, consider the words, and reflect on how they may speak into your day.</p></div>
+<div class="card"><div class="eyebrow">A simple rhythm</div><h2>Make room for growth</h2><p class="muted">There is no score for faith. Use these small practices as invitations, not pressure.</p><div id="todayChecks"></div><div class="progress"><span id="todayProgress"></span></div><small class="muted" id="progressLabel"></small></div>
+</div>
+<div class="card"><div class="eyebrow">Begin here</div><h2>What is one thing you want to bring to God today?</h2><p class="muted">You can write a prayer in your journal or note a thought to revisit later.</p><button class="primary" onclick="showTab('prayer')">Open prayer journal</button></div>
+</section>
+<section id="prayer" class="panel hidden">
+<div class="card"><div class="eyebrow">Prayer journal</div><h2>Write a prayer</h2><form id="prayerForm"><label for="prayerTitle">Title (optional)</label><input id="prayerTitle" maxlength="80" placeholder="e.g. Gratitude, guidance, family"><label for="prayerBody">Your prayer</label><textarea id="prayerBody" required maxlength="3000" placeholder="Write what's on your heart..."></textarea><label for="prayerStatus">Status</label><select id="prayerStatus"><option>Ongoing</option><option>Answered</option><option>Private reflection</option></select><button class="primary">Save prayer</button></form></div>
+<div class="card"><h2>Your entries</h2><div id="prayerList" class="empty">Your saved prayers will appear here.</div></div>
+</section>
+<section id="reading" class="panel hidden">
+<div class="card"><div class="eyebrow">Reading practice</div><h2>My Bible reading</h2><p class="muted">Choose a passage, read it in your preferred Bible translation, then mark the session complete.</p><form id="readingForm"><label for="readingPassage">Passage or reading plan</label><input id="readingPassage" required maxlength="120" placeholder="e.g. Psalm 23 or Mark 1:1–20"><label for="readingNote">A thought to remember (optional)</label><textarea id="readingNote" maxlength="1000" placeholder="What stood out to you?"></textarea><button class="primary">Save reading session</button></form></div>
+<div class="card"><h2>Reading history</h2><div id="readingList" class="empty">Your reading sessions will appear here.</div></div>
+</section>
+<section id="reflection" class="panel hidden">
+<div class="card"><div class="eyebrow">Make space to reflect</div><h2>Today's reflection</h2><form id="reflectionForm"><label for="reflectionPrompt">What did I learn or notice?</label><textarea id="reflectionPrompt" required maxlength="3000" placeholder="Write freely..."></textarea><label for="reflectionAction">How might I live this out?</label><textarea id="reflectionAction" maxlength="1500" placeholder="One small step I can take..."></textarea><button class="primary">Save reflection</button></form></div>
+<div class="card"><h2>Past reflections</h2><div id="reflectionList" class="empty">Your reflections will appear here.</div></div>
+</section>
+<section id="goals" class="panel hidden">
+<div class="card"><div class="eyebrow">Intentional growth</div><h2>Set a faith goal</h2><form id="goalForm"><label for="goalText">A goal to work toward</label><input id="goalText" required maxlength="160" placeholder="e.g. Spend 10 quiet minutes in prayer"><button class="primary">Add goal</button></form><div class="notice">Keep goals kind, realistic and personal. Spiritual growth is not a competition.</div></div>
+<div class="card"><h2>My goals</h2><div id="goalList" class="empty">Add a goal to begin.</div></div>
+</section>
+<p class="footer">ROOTED is a personal reflection tool, not a substitute for Scripture, community, pastoral care or professional support.</p>
+</main>
+<script>
+const verses=[
+["“The LORD is my shepherd; I shall not want.”","Psalm 23:1 (KJV)"],
+["“Be still, and know that I am God.”","Psalm 46:10 (KJV)"],
+["“Let all your things be done with charity.”","1 Corinthians 16:14 (KJV)"],
+["“I can do all things through Christ which strengtheneth me.”","Philippians 4:13 (KJV)"],
+["“Trust in the LORD with all thine heart; and lean not unto thine own understanding.”","Proverbs 3:5 (KJV)"],
+["“The joy of the LORD is your strength.”","Nehemiah 8:10 (KJV)"],
+["“Pray without ceasing.”","1 Thessalonians 5:17 (KJV)"]
+];
+const day=Math.floor(Date.now()/86400000), v=verses[day%verses.length];
+document.getElementById("verseText").textContent=v[0];document.getElementById("verseRef").textContent=v[1];
+const key="rooted-v1";let data=JSON.parse(localStorage.getItem(key)||'{"prayers":[],"readings":[],"reflections":[],"goals":[],"checks":{}}');
+function save(){localStorage.setItem(key,JSON.stringify(data));render()}
+function date(){return new Date().toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showTab(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("hidden",p.id!==id));document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id))}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+function list(el,items,empty,make){const node=document.getElementById(el);node.className=items.length?"":"empty";node.innerHTML=items.length?items.slice().reverse().map(make).join(""):empty}
+function render(){
+list("prayerList",data.prayers,"Your saved prayers will appear here.",x=>`<div class="item"><div class="row"><strong>${esc(x.title||"Prayer")}</strong><small>${esc(x.date)}</small></div><p>${esc(x.body)}</p><small>${esc(x.status)}</small></div>`);
+list("readingList",data.readings,"Your reading sessions will appear here.",x=>`<div class="item"><strong>${esc(x.passage)}</strong><small>${esc(x.date)}</small>${x.note?`<p>${esc(x.note)}</p>`:""}</div>`);
+list("reflectionList",data.reflections,"Your reflections will appear here.",x=>`<div class="item"><small>${esc(x.date)}</small><p><strong>What I noticed</strong><br>${esc(x.learned)}</p>${x.action?`<p><strong>My next step</strong><br>${esc(x.action)}</p>`:""}</div>`);
+list("goalList",data.goals,"Add a goal to begin.",(x,i)=>`<div class="check"><input type="checkbox" ${x.done?"checked":""} onchange="toggleGoal(${data.goals.length-1-i},this.checked)"><label style="margin:0;font-weight:500">${esc(x.text)}</label></div>`);
+const labels=["Spend a moment in prayer","Read or listen to Scripture","Reflect on one thing I’m grateful for"];const box=document.getElementById("todayChecks");box.innerHTML=labels.map((s,i)=>`<label class="check"><input type="checkbox" ${data.checks[date()+"-"+i]?"checked":""} onchange="toggleCheck(${i},this.checked)"><span>${s}</span></label>`).join("");let n=labels.filter((_,i)=>data.checks[date()+"-"+i]).length;document.getElementById("todayProgress").style.width=(n/3*100)+"%";document.getElementById("progressLabel").textContent=n+" of 3 practices checked in today";
+}
+function toggleGoal(i,done){data.goals[i].done=done;save()}function toggleCheck(i,done){data.checks[date()+"-"+i]=done;save()}
+document.getElementById("prayerForm").addEventListener("submit",e=>{e.preventDefault();data.prayers.push({title:prayerTitle.value,body:prayerBody.value,status:prayerStatus.value,date:date()});e.target.reset();save()});
+document.getElementById("readingForm").addEventListener("submit",e=>{e.preventDefault();data.readings.push({passage:readingPassage.value,note:readingNote.value,date:date()});e.target.reset();save()});
+document.getElementById("reflectionForm").addEventListener("submit",e=>{e.preventDefault();data.reflections.push({learned:reflectionPrompt.value,action:reflectionAction.value,date:date()});e.target.reset();save()});
+document.getElementById("goalForm").addEventListener("submit",e=>{e.preventDefault();data.goals.push({text:goalText.value,done:false});e.target.reset();save()});
+render();
+</script>
+</body></html>
